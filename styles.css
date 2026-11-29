@@ -80,6 +80,10 @@ h1 {
   margin-bottom: 8px;
 }
 
+.food-container {
+  margin-bottom: 8px;
+}
+
 .category-name {
   text-transform: uppercase;
   color: #1647af;

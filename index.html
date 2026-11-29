@@ -10,8 +10,10 @@
     <link rel="stylesheet" href="/styles/global.css" />
     <!-- Scripts -->
     <script src="/script.js" defer></script>
+    <script src="/scripts/database.js" defer></script>
+    <script src="/scripts/templates.js" defer></script>
   </head>
-  <body>
+  <body onload="renderMenu()">
     <header>
       <nav class="content-limitation">
         <div class="logo-container">
@@ -59,10 +61,10 @@
             alt="image of a pizza"
           />
         </section>
-        <!-- MENU Section -->
 
-        <section class="menu-container">
-          <section class="food-container">
+        <!-- MENU Section -->
+        <section id="menu_container" class="menu-container">
+          <!-- <section class="food-container">
             <h2 class="category-name">All Pizza?</h2>
             <div class="card">
               <div class="food-details">
@@ -77,7 +79,7 @@
                 />
               </button>
             </div>
-          </section>
+          </section> -->
         </section>
       </section>
       <!-- This is  the basket, the right section -->
