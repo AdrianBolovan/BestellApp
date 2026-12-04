@@ -8,6 +8,7 @@
     <!-- Stylesheets -->
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/styles/global.css" />
+    <link rel="stylesheet" href="/styles/aside.css" />
     <!-- Scripts -->
     <script src="/script.js" defer></script>
     <script src="/scripts/database.js" defer></script>
@@ -44,7 +45,6 @@
             alt="secondary logo, animation of a pizza"
           />
         </section>
-
         <section class="hero-bottom">
           <div class="title-container">
             <h1>Happy Pizza</h1>
@@ -61,37 +61,64 @@
             alt="image of a pizza"
           />
         </section>
-
         <!-- MENU Section -->
-        <section id="menu_container" class="menu-container">
-          <!-- <section class="food-container">
-            <h2 class="category-name">All Pizza?</h2>
-            <div class="card">
-              <div class="food-details">
-                <h3>Pizza Margherita?</h3>
-                <p>With mozzarella and tomato sauce ?</p>
-                <p>8$?</p>
-              </div>
-              <button class="add-button">
-                <img
-                  src="/assets/img/add_btn.svg"
-                  alt="add article to basket"
-                />
-              </button>
-            </div>
-          </section> -->
-        </section>
+        <section id="menu_container" class="menu-container"></section>
       </section>
       <!-- This is  the basket, the right section -->
       <aside>
         <h2>Shopping cart</h2>
-        <section>
-          <div class="placeholder-container">
+        <section class="middle-container">
+          <div class="placeholder-container d-none">
             <p>Choose your menu and order it!</p>
             <img
               src="/assets/img/shopping_cart_placeholder.svg"
               alt="Image of a shopping cart"
             />
+          </div>
+
+          <div class="added-dishes">
+            <div class="dish-name-amount">
+              <h3>Pizza margherita?</h3>
+              <div class="buttons-container">
+                <button class="add-remove-dish">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    height="24px"
+                    width="24px"
+                    fill="currentColor"
+                  >
+                    <path d="M11,13H5V11h6V5h2v6h6v2H13v6H11V13Z" />
+                  </svg>
+                </button>
+                <p>1x?</p>
+                <button class="add-remove-dish">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    height="24px"
+                    width="24px"
+                    fill="currentColor"
+                  >
+                    <path d="M5,13V11H19v2H5Z" />
+                  </svg>
+                </button>
+                <p>12,10 €"?</p>
+                <button class="add-remove-dish">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    height="24px"
+                    width="24px"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M7,21q-0.82,0-1.41-0.59T5,19V6H4V4H9V3h6V4h5V6H19V19q0,0.82-0.59,1.41T17,21H7ZM17,6H7V19H17V6ZM9,17h2V8H9v9Zm4,0h2V8H13v9ZM7,6V19V6Z"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
           </div>
         </section>
         <button class="order-btn">Order</button>
