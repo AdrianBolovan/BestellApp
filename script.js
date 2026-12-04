@@ -1,0 +1,11 @@
+function displayMenu() {
+  let menuContainer = document.getElementById("menu_container");
+  menuContainer.innerHTML = "";
+  for (category in dishes) {
+    menuContainer.innerHTML += `<h2 class="category-name">${category}</h2>`;
+    let foodMenu = dishes[category];
+    for (let index = 0; index < foodMenu.length; index++) {
+      menuContainer.innerHTML += getMenuTemplate(foodMenu[index]);
+    }
+  }
+}

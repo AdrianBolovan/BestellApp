@@ -115,37 +115,4 @@ let dishes = {
   ],
 };
 
-function getMenuTemplate(dish) {
-  return `<section class="food-container">
-            <div class="card">
-              <div class="food-details">
-                <h3>${dish.name}</h3>
-                <p>${dish.ingredients}</p>
-                <p>${dish.price}</p>
-              </div>
-              <button class="add-button">
-                <img
-                  src="/assets/img/add_btn.svg"
-                  alt="add article to basket"
-                />
-              </button>
-            </div>
-          </section>`;
-}
 
-function renderMenu() {
-  //where to render
-  let container = document.getElementById("menu_container");
-  container.innerHTML = "";
-
-  //find and display category
-  for (category in dishes) {
-    container.innerHTML += `<h2 class="category-name"> ${category}</h2> `;
-
-    //find and display dishes
-    let dishesPerCategory = dishes[category];
-    for (let index = 0; index < dishesPerCategory.length; index++) {
-      container.innerHTML += getMenuTemplate(dishesPerCategory[index]);
-    }
-  }
-}
