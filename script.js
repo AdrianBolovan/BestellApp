@@ -9,3 +9,16 @@ function displayMenu() {
     }
   }
 }
+
+function displayNavigationMenu() {
+  let navigationContainer = document.getElementById("menu_navigation");
+  navigationContainer.innerHTML = "";
+  for (navigation in dishes) {
+    navigationContainer.innerHTML += `<a href="#">${navigation}</a>`;
+  }
+}
+
+function onLoad(){
+  displayMenu();
+  displayNavigationMenu();
+}

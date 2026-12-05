@@ -14,7 +14,7 @@
     <script src="/scripts/database.js" defer></script>
     <script src="/scripts/templates.js" defer></script>
   </head>
-  <body onload="displayMenu()">
+  <body onload="onLoad()">
     <header>
       <nav class="content-limitation">
         <div class="logo-container">
@@ -50,10 +50,10 @@
             <h1>Happy Pizza</h1>
             <span>Rewiews (4,5 stars)</span>
           </div>
-          <div class="menu-navigation">
-            <a href="#"> Pizza?</a>
+          <div id="menu_navigation" class="menu-navigation">
+            <!-- <a href="#"> Pizza?</a>
             <a href="#"> Dessert?</a>
-            <a href="#"> Drinks?</a>
+            <a href="#"> Drinks?</a> -->
           </div>
           <img
             class="hero-img-top"
@@ -76,7 +76,7 @@
             />
           </div>
 
-          <div class="added-dishes">
+          <div class="added-dishes d-none">
             <div class="dish-name-amount">
               <h3>Pizza margherita?</h3>
               <div class="buttons-container">
@@ -103,7 +103,7 @@
                     <path d="M5,13V11H19v2H5Z" />
                   </svg>
                 </button>
-                <p>12,10 €"?</p>
+                <p>12,10 € ?</p>
                 <button class="add-remove-dish">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -119,7 +119,24 @@
                 </button>
               </div>
             </div>
+            <div class="cut-line"></div>
+            <table>
+              <tr>
+                <td>Subtotal</td>
+                <td>10€?</td>
+              </tr>
+              <tr>
+                <td>Delivery fee</td>
+                <td>5€</td>
+              </tr>
+              <tr>
+                <td>Total</td>
+                <td>?</td>
+              </tr>
+            </table>
           </div>
+
+          <p class="order-confirmation d-none">Your order has been sent!</p>
         </section>
         <button class="order-btn">Order</button>
       </aside>
