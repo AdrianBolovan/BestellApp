@@ -2,6 +2,7 @@
     box-sizing: border-box;
     margin: 0;
     font-family: 'DM Serif Display';
+    scroll-behavior: smooth;
 }
 
 /* dm-serif-display-regular - latin */
