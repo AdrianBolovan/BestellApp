@@ -1,4 +1,4 @@
-function getMenuTemplate(dish) {
+function getMenuTemplate(dish, category, index) {
   return `<section class="food-container">
             <div class="card">
               <div class="food-details">
@@ -6,7 +6,7 @@ function getMenuTemplate(dish) {
                 <p>${dish.ingredients}</p>
                 <p>${dish.price} €</p>
               </div>
-              <button class="add-button">
+              <button class="add-button" onclick="addDishesToBasket('${category}', ${index})">
                 <img
                   src="/assets/img/add_btn.svg"
                   alt="add article to basket"

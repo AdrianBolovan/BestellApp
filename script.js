@@ -5,7 +5,7 @@ function displayMenu() {
     menuContainer.innerHTML += `<h2 id="${category}_section" class="category-name">${category}</h2>`;
     let foodMenu = dishes[category];
     for (let index = 0; index < foodMenu.length; index++) {
-      menuContainer.innerHTML += getMenuTemplate(foodMenu[index]);
+      menuContainer.innerHTML += getMenuTemplate(foodMenu[index], category, index);
     }
   }
 }
@@ -21,4 +21,13 @@ function displayNavigationMenu() {
 function onLoad() {
   displayMenu();
   displayNavigationMenu();
+}
+
+function addDishesToBasket(category, index) {
+  let selectedDish = dishes[category][index];
+  let basketDish = {...selectedDish};
+  addedFood.push(basketDish);
+  console.log(addedFood);
+  
+  
 }

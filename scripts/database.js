@@ -116,3 +116,4 @@ let dishes = {
 };
 
 
+let addedFood = [];
