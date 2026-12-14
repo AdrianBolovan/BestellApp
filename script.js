@@ -28,6 +28,16 @@ function addDishesToBasket(category, index) {
   let basketDish = {...selectedDish};
   addedFood.push(basketDish);
   console.log(addedFood);
-  
-  
+  console.log("displayBasketDishes running");
+  displayBasketDishes();
 }
+
+function displayBasketDishes() {
+  let container = document.getElementById("added_dishes");
+  container.innerHTML = "";
+  for (let index = 0; index < addedFood.length; index++) {
+    container.innerHTML += getBasketDishesTemplate(addedFood[index]);
+  }
+}
+
+

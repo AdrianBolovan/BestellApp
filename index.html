@@ -10,9 +10,10 @@
     <link rel="stylesheet" href="/styles/global.css" />
     <link rel="stylesheet" href="/styles/aside.css" />
     <!-- Scripts -->
-    <script src="/script.js" defer></script>
+    
     <script src="/scripts/database.js" defer></script>
     <script src="/scripts/templates.js" defer></script>
+    <script src="/script.js" defer></script>
   </head>
   <body onload="onLoad()">
     <header>
@@ -72,8 +73,8 @@
             />
           </div>
 
-          <div class="added-dishes d-none">
-            <div class="dish-name-amount">
+          <div id="added_dishes" class="added-dishes">
+            <!-- <div class="dish-name-amount">
               <h3>Pizza margherita?</h3>
               <div class="buttons-container">
                 <button class="add-remove-dish">
@@ -114,8 +115,8 @@
                   </svg>
                 </button>
               </div>
-            </div>
-            <div class="cut-line"></div>
+            </div> -->
+            <!-- <div class="cut-line"></div>
             <table>
               <tr>
                 <td>Subtotal</td>
@@ -129,7 +130,7 @@
                 <td>Total</td>
                 <td>?</td>
               </tr>
-            </table>
+            </table> -->
           </div>
 
           <p class="order-confirmation d-none">Your order has been sent!</p>
