@@ -16,7 +16,7 @@ function getMenuTemplate(dish, category, index) {
           </section>`;
 }
 
-function getBasketDishesTemplate(dish) {
+function getBasketDishesTemplate(dish, index) {
   return `<div class="dish-name-amount">
               <h3>${dish.name}</h3>
               <div class="buttons-container">
@@ -44,7 +44,7 @@ function getBasketDishesTemplate(dish) {
                   </svg>
                 </button>
                 <p>${dish.price}€</p>
-                <button class="add-remove-dish">
+                <button onclick= "removeDish(${index})" class="add-remove-dish">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 24 24"

@@ -37,8 +37,14 @@ function displayBasketDishes() {
   container.innerHTML = "";
   let localStorageFood = JSON.parse(localStorage.getItem("basket"));
   for (let index = 0; index < localStorageFood.length; index++) {
-    container.innerHTML += getBasketDishesTemplate(localStorageFood[index]);
+    container.innerHTML += getBasketDishesTemplate(localStorageFood[index], index);
   }
 }
 
+function removeDish(index) {
+  let localStorageFood = JSON.parse(localStorage.getItem("basket"));
+  localStorageFood.splice(index,1);
+  localStorage.setItem("basket", JSON.stringify(localStorageFood));
+  displayBasketDishes();
+}
 
