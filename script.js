@@ -21,22 +21,23 @@ function displayNavigationMenu() {
 function onLoad() {
   displayMenu();
   displayNavigationMenu();
+  displayBasketDishes();
 }
 
 function addDishesToBasket(category, index) {
   let selectedDish = dishes[category][index];
   let basketDish = {...selectedDish};
   addedFood.push(basketDish);
-  console.log(addedFood);
-  console.log("displayBasketDishes running");
+  localStorage.setItem("basket", JSON.stringify(addedFood));
   displayBasketDishes();
 }
 
 function displayBasketDishes() {
   let container = document.getElementById("added_dishes");
   container.innerHTML = "";
-  for (let index = 0; index < addedFood.length; index++) {
-    container.innerHTML += getBasketDishesTemplate(addedFood[index]);
+  let localStorageFood = JSON.parse(localStorage.getItem("basket"));
+  for (let index = 0; index < localStorageFood.length; index++) {
+    container.innerHTML += getBasketDishesTemplate(localStorageFood[index]);
   }
 }
 
