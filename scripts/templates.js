@@ -20,7 +20,7 @@ function getBasketDishesTemplate(dish, index) {
   return `<div class="dish-name-amount">
               <h3>${dish.name}</h3>
               <div class="buttons-container">
-                <button class="add-remove-dish">
+                <button onclick = "increaseDishAmount(${index})" class="add-remove-dish">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 24 24"
@@ -32,7 +32,7 @@ function getBasketDishesTemplate(dish, index) {
                   </svg>
                 </button>
                 <p>${dish.amount}</p>
-                <button class="add-remove-dish">
+                <button onclick = "decreaseDishAmount(${index})" class="add-remove-dish">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 24 24"
@@ -43,7 +43,7 @@ function getBasketDishesTemplate(dish, index) {
                     <path d="M5,13V11H19v2H5Z" />
                   </svg>
                 </button>
-                <p>${dish.price}€</p>
+                <p>${multiplyPrice(index)}€</p>
                 <button onclick= "removeDish(${index})" class="add-remove-dish">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"

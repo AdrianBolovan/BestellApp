@@ -5,7 +5,11 @@ function displayMenu() {
     menuContainer.innerHTML += `<h2 id="${category}_section" class="category-name">${category}</h2>`;
     let foodMenu = dishes[category];
     for (let index = 0; index < foodMenu.length; index++) {
-      menuContainer.innerHTML += getMenuTemplate(foodMenu[index], category, index);
+      menuContainer.innerHTML += getMenuTemplate(
+        foodMenu[index],
+        category,
+        index,
+      );
     }
   }
 }
@@ -26,8 +30,14 @@ function onLoad() {
 
 function addDishesToBasket(category, index) {
   let selectedDish = dishes[category][index];
-  let basketDish = {...selectedDish};
-  addedFood.push(basketDish);
+  let existingDish = addedFood.find((dish) => dish.name === selectedDish.name);
+
+  if (existingDish) {
+    existingDish.amount++;
+  } else {
+    let basketDish = { ...selectedDish };
+    addedFood.push(basketDish);
+  }
   localStorage.setItem("basket", JSON.stringify(addedFood));
   displayBasketDishes();
 }
@@ -35,16 +45,39 @@ function addDishesToBasket(category, index) {
 function displayBasketDishes() {
   let container = document.getElementById("added_dishes");
   container.innerHTML = "";
-  let localStorageFood = JSON.parse(localStorage.getItem("basket"));
-  for (let index = 0; index < localStorageFood.length; index++) {
-    container.innerHTML += getBasketDishesTemplate(localStorageFood[index], index);
+  for (let index = 0; index < addedFood.length; index++) {
+    container.innerHTML += getBasketDishesTemplate(addedFood[index], index);
   }
 }
 
 function removeDish(index) {
-  let localStorageFood = JSON.parse(localStorage.getItem("basket"));
-  localStorageFood.splice(index,1);
-  localStorage.setItem("basket", JSON.stringify(localStorageFood));
+  addedFood.splice(index, 1);
+  localStorage.setItem("basket", JSON.stringify(addedFood));
   displayBasketDishes();
 }
 
+function increaseDishAmount(index) {
+  let selectedDish = addedFood[index];
+  selectedDish.amount++;
+ multiplyPrice(index);
+  localStorage.setItem("basket", JSON.stringify(addedFood));
+  displayBasketDishes();
+}
+
+function decreaseDishAmount(index) {
+  let selectedDish = addedFood[index];
+  selectedDish.amount--;
+  if (selectedDish.amount === 0) {
+    removeDish(index);
+    return;
+  }
+  localStorage.setItem("basket", JSON.stringify(addedFood));
+  displayBasketDishes();
+}
+
+function multiplyPrice(index) {
+  let dishPrice = addedFood[index].price;
+  let dishAmount = addedFood[index].amount;
+  let result = dishPrice * dishAmount;
+  return result;
+}

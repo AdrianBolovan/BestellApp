@@ -116,4 +116,4 @@ let dishes = {
 };
 
 
-let addedFood = [];
+let addedFood = JSON.parse(localStorage.getItem("basket")) || [];
