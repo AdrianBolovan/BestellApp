@@ -48,6 +48,9 @@ function displayBasketDishes() {
   for (let index = 0; index < addedFood.length; index++) {
     container.innerHTML += getBasketDishesTemplate(addedFood[index], index);
   }
+  if (addedFood.length > 0) {
+    container.innerHTML += getBasketSubtotalTemplate();
+  }
 }
 
 function removeDish(index) {
@@ -59,7 +62,7 @@ function removeDish(index) {
 function increaseDishAmount(index) {
   let selectedDish = addedFood[index];
   selectedDish.amount++;
- multiplyPrice(index);
+  multiplyPrice(index);
   localStorage.setItem("basket", JSON.stringify(addedFood));
   displayBasketDishes();
 }
@@ -81,3 +84,22 @@ function multiplyPrice(index) {
   let result = dishPrice * dishAmount;
   return result;
 }
+
+function calculateSubtotal() {
+  let subtotal = 0;
+  for(let index = 0; index < addedFood.length; index++) {
+    let dishPrice = addedFood[index].price;
+    let dishAmount = addedFood[index].amount;
+    subtotal += dishPrice * dishAmount;
+  }
+  return subtotal;
+}
+
+function calculateTotal() {
+  let subtotal = calculateSubtotal();
+  let delivery = 5;
+  let total = subtotal + delivery;
+  return total;
+}
+
+

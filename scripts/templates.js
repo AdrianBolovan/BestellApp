@@ -43,7 +43,7 @@ function getBasketDishesTemplate(dish, index) {
                     <path d="M5,13V11H19v2H5Z" />
                   </svg>
                 </button>
-                <p>${multiplyPrice(index)}€</p>
+                <p>${multiplyPrice(index)} €</p>
                 <button onclick= "removeDish(${index})" class="add-remove-dish">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -61,20 +61,20 @@ function getBasketDishesTemplate(dish, index) {
             </div>`;
 }
 
-function getBasketSubtotalTemplate(dish) {
+function getBasketSubtotalTemplate() {
   return `<div class="cut-line"></div>
             <table>
               <tr>
                 <td>Subtotal</td>
-                <td>10€?</td>
+                <td>${calculateSubtotal()} €</td>
               </tr>
               <tr>
                 <td>Delivery fee</td>
-                <td>5€</td>
+                <td>5 €</td>
               </tr>
               <tr>
-                <td>Total</td>
-                <td>?</td>
+                <td>Total </td>
+                <td>${calculateTotal()} €</td>
               </tr>
             </table>`;
 }
