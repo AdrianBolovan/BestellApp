@@ -117,3 +117,5 @@ let dishes = {
 
 
 let addedFood = JSON.parse(localStorage.getItem("basket")) || [];
+
+let orderPlaced = false;

@@ -26,6 +26,7 @@ function onLoad() {
   displayMenu();
   displayNavigationMenu();
   displayBasketDishes();
+  updateBasketUI();
 }
 
 function addDishesToBasket(category, index) {
@@ -40,6 +41,7 @@ function addDishesToBasket(category, index) {
   }
   localStorage.setItem("basket", JSON.stringify(addedFood));
   displayBasketDishes();
+  updateBasketUI();
 }
 
 function displayBasketDishes() {
@@ -87,7 +89,7 @@ function multiplyPrice(index) {
 
 function calculateSubtotal() {
   let subtotal = 0;
-  for(let index = 0; index < addedFood.length; index++) {
+  for (let index = 0; index < addedFood.length; index++) {
     let dishPrice = addedFood[index].price;
     let dishAmount = addedFood[index].amount;
     subtotal += dishPrice * dishAmount;
@@ -102,4 +104,34 @@ function calculateTotal() {
   return total;
 }
 
+function placeOrder() {
+  addedFood.splice(0, addedFood.length);
+  localStorage.setItem("basket", JSON.stringify(addedFood));
+  orderPlaced = true;
+  updateBasketUI();
+}
 
+function updateBasketUI() {
+  let placeholder = document.getElementById("placeholder_container");
+  let dishesContainer = document.getElementById("added_dishes");
+  let confirmationMessage = document.getElementById("order_confirmation");
+
+  if (addedFood.length === 0 && !orderPlaced) {
+    // show placeholder
+    placeholder.classList.remove("d-none");
+    dishesContainer.classList.add("d-none");
+    confirmationMessage.classList.add("d-none");
+  }
+  if (addedFood.length > 0 && !orderPlaced) {
+    // show dishes
+    placeholder.classList.add("d-none");
+    dishesContainer.classList.remove("d-none");
+    confirmationMessage.classList.add("d-none");
+  }
+  if (addedFood.length === 0 && orderPlaced === true) {
+    //show confirmation message
+    placeholder.classList.add("d-none");
+    dishesContainer.classList.add("d-none");
+    confirmationMessage.classList.remove("d-none");
+  }
+}
