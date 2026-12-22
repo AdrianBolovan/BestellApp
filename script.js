@@ -41,6 +41,7 @@ function addDishesToBasket(category, index) {
   }
   localStorage.setItem("basket", JSON.stringify(addedFood));
   displayBasketDishes();
+  orderPlaced = false;
   updateBasketUI();
 }
 
@@ -59,6 +60,7 @@ function removeDish(index) {
   addedFood.splice(index, 1);
   localStorage.setItem("basket", JSON.stringify(addedFood));
   displayBasketDishes();
+  updateBasketUI();
 }
 
 function increaseDishAmount(index) {
@@ -78,6 +80,7 @@ function decreaseDishAmount(index) {
   }
   localStorage.setItem("basket", JSON.stringify(addedFood));
   displayBasketDishes();
+  
 }
 
 function multiplyPrice(index) {
@@ -134,4 +137,9 @@ function updateBasketUI() {
     dishesContainer.classList.add("d-none");
     confirmationMessage.classList.remove("d-none");
   }
+}
+
+function toggleMobileBasket() {
+  let aside = document.getElementById("aside");
+  aside.classList.toggle("open");
 }

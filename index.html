@@ -22,7 +22,7 @@
           <img src="/assets/img/favicon.svg" alt="app logo" />
           <span class="accent-font">Order App</span>
         </div>
-        <button class="header-btn-mobile">
+        <button onclick="toggleMobileBasket()" class="header-btn-mobile">
           <img
             src="/assets/img/shopping_cart_mobile.svg"
             alt="shopping cart mobile devices"
@@ -62,7 +62,7 @@
         <section id="menu_container" class="menu-container"></section>
       </section>
       <!-- This is  the basket, the right section -->
-      <aside>
+      <aside id="aside">
         <h2>Shopping cart</h2>
         <section class="middle-container">
           <div id="placeholder_container" class="placeholder-container d-none">
@@ -75,9 +75,14 @@
 
           <div id="added_dishes" class="added-dishes"></div>
 
-          <p id="order_confirmation" class="order-confirmation d-none">Your order has been sent!</p>
+          <p id="order_confirmation" class="order-confirmation d-none">
+            Your order has been sent!
+          </p>
         </section>
-        <button onclick="placeOrder()" class="order-btn">Order</button>
+        <div class="btns-container">
+          <button onclick="toggleMobileBasket()" class="order-btn only-mobile">Cart</button>
+          <button onclick="placeOrder()" class="order-btn">Order</button>
+        </div>
       </aside>
     </main>
     <footer>

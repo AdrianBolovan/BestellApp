@@ -12,6 +12,13 @@ function getMenuTemplate(dish, category, index) {
                   alt="add article to basket"
                 />
               </button>
+
+              <button onclick="toggleMobileBasket()" class="header-btn-mobile open-mobile-basket">
+              <img
+                src="/assets/img/shopping_cart_mobile.svg"
+                alt="shopping cart mobile devices"
+              />
+              </button>
             </div>
           </section>`;
 }
